@@ -20,7 +20,7 @@
   const MINIMUM_SESSION_DURATION_MINUTES = 1;
   const MAXIMUM_SESSION_DURATION_MINUTES = 60;
 
-  // The SVG ball moves between these two Y coordinates.
+  // The SVG ball moves between these two Y coordinates in the SVG viewBox.
   // Keeping them in JavaScript makes the animation independent from CSS layout.
   const GAUGE_TOP_Y = 50;
   const GAUGE_BOTTOM_Y = 470;
@@ -584,7 +584,8 @@
   function setGaugeProgress(progress) {
     const clampedProgress = clampNumber(progress, 0, 1);
     const y = interpolate(GAUGE_BOTTOM_Y, GAUGE_TOP_Y, clampedProgress);
-    elements.breathingBall.setAttribute("cy", String(y));
+    // Keep the SVG geometry fixed and move the ball using a CSS transform.
+    elements.breathingBall.style.transform = `translateY(${y - GAUGE_BOTTOM_Y}px)`;
   }
 
   function getCurrentPhaseDuration() {

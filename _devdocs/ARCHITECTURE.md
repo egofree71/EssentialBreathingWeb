@@ -38,7 +38,7 @@ Contains the interface structure:
 - settings screen;
 - session-complete overlay.
 
-The gauge is an inline SVG to avoid an external asset and to let JavaScript move the ball directly with the `cy` attribute.
+The gauge is an inline SVG to avoid an external asset. The ball keeps its initial geometry; JavaScript moves it with a CSS `translateY()` transform.
 
 ### `style.css`
 
@@ -212,7 +212,7 @@ The interface is small, the state is simple, and there is no complex navigation.
 
 ### Why SVG?
 
-The gauge is a simple vector drawing that is easy to control. SVG avoids Canvas, stays sharp on mobile screens, and lets the app move the ball through a simple coordinate.
+The gauge is a simple vector drawing that is easy to control. SVG avoids Canvas and stays sharp on mobile screens. The ball uses a CSS transform to move without changing its geometry.
 
 ## Possible future improvements
 

@@ -51,6 +51,16 @@ On Android, Chrome is recommended for installing the PWA. Some browsers may show
 
 Essential Breathing is a small personal project. The web version is available online through GitHub Pages and can be used on desktop or mobile browsers.
 
+## Troubleshooting
+
+### Video stuttering in Brave
+
+On some Windows configurations, playing a video in Brave while a breathing session is running in another visible Brave window can cause intermittent video stuttering or dropped frames, especially with fast-moving content.
+
+In our tests on Windows 11 with an NVIDIA RTX 4070, the issue disappeared when graphics acceleration was disabled in Brave or when the app and video were run in separate Brave instances. It was not reproduced in Chrome or Edge under comparable conditions. Using a different browser for the video is another workaround.
+
+This appears to be related to Brave's accelerated graphics path rather than the breathing animation itself; the exact underlying cause has not been established. See the related [Brave issue #56520](https://github.com/brave/brave-browser/issues/56520).
+
 ## Technical notes
 
 This README is meant to present the app in a simple, user-facing way.

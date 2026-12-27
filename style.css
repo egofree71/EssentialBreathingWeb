@@ -281,7 +281,7 @@ button {
   fill: var(--ball-color);
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.16));
+  will-change: transform;
 }
 
 .bottom-controls {
